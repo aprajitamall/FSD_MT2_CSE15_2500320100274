@@ -4,6 +4,7 @@ const express = require('express');
 const connectDB = require('./config/db');
 
 const productRoutes = require('./routes/productRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get('/', (req, res) => {
 
 // Product routes
 app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
